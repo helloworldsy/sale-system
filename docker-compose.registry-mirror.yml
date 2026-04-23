@@ -1,0 +1,17 @@
+# Alternate registries when docker.io is slow or unreachable.
+# Merge with base compose (same service names override `image:` only):
+#   docker compose -f docker-compose.yml -f docker-compose.registry-mirror.yml pull
+#   DEV_MAC_REGISTRY_MIRROR=1 ./dev-mac.sh
+#
+# Defaults use AWS Public ECR’s copy of Docker Official Images (different CDN than DaoCloud).
+# If blobs still time out, set in .env (repo root), e.g.:
+#   POSTGRES_MIRROR_IMAGE=docker.m.daocloud.io/library/postgres:16-alpine
+#   REDIS_MIRROR_IMAGE=docker.m.daocloud.io/library/redis:7-alpine
+# Or use VPN and point back at Docker Hub:
+#   POSTGRES_MIRROR_IMAGE=postgres:16-alpine
+#   REDIS_MIRROR_IMAGE=redis:7-alpine
+services:
+  postgres:
+    image: ${POSTGRES_MIRROR_IMAGE:-public.ecr.aws/docker/library/postgres:16-alpine}
+  redis:
+    image: ${REDIS_MIRROR_IMAGE:-public.ecr.aws/docker/library/redis:7-alpine}

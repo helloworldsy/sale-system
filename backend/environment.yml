@@ -1,0 +1,16 @@
+# Conda 环境（依赖仍用 pip 装进该环境，不装到系统 Python）
+#
+#   conda env create -f environment.yml
+#   conda activate sale-system
+#   pip install -r requirements.txt
+#
+# 启动后端（在项目根目录）:
+#   export SALE_PYTHON="$(which python)"
+#   ./dev-local.sh
+#
+name: sale-system
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10,<3.13
+  - pip
